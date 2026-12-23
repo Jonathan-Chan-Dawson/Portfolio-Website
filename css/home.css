@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap");
+
 .dragon-art{display:block;position:relative;min-height:320px;background-color:#24191d;background-image:radial-gradient(circle at 11% 24%,rgba(255,218,139,.9) 0 1px,transparent 2px),radial-gradient(circle at 19% 73%,rgba(255,147,81,.85) 0 1px,transparent 2px),radial-gradient(circle at 28% 17%,rgba(255,218,139,.8) 0 1px,transparent 2px),radial-gradient(circle at 46% 79%,rgba(255,147,81,.85) 0 1px,transparent 2px),radial-gradient(circle at 59% 24%,rgba(255,218,139,.8) 0 1px,transparent 2px),radial-gradient(circle at 72% 67%,rgba(255,147,81,.75) 0 1px,transparent 2px),radial-gradient(circle at 85% 34%,rgba(255,218,139,.9) 0 1px,transparent 2px),radial-gradient(circle at 92% 78%,rgba(255,147,81,.8) 0 1px,transparent 2px),radial-gradient(ellipse at 34% 50%,rgba(255,114,49,.46),transparent 37%),radial-gradient(ellipse at 90% 110%,rgba(112,29,39,.62),transparent 53%),linear-gradient(125deg,#342126 0%,#482529 48%,#21171b 100%),repeating-linear-gradient(45deg,rgba(255,218,139,.025) 0 1px,transparent 1px 14px);color:var(--paper)}
 .dragon-art:before,.dragon-art:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(255,205,136,.24);border-radius:50%}
 .dragon-art:before{width:230px;height:230px;left:35%;top:50%;transform:translate(-50%,-50%)}
@@ -196,3 +198,24 @@
   .project-card, .dragon-emblem { transition: none; }
   .project-card:hover { transform: none; }
 }
+
+/* Keep the arcade labels monospaced. */
+.hero h1, .work-heading h2, .project-info h3, .about-band h2, .contact-band h2 {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -.055em;
+}
+.hero-description, .work-heading p:not(.eyebrow), .project-info p:not(.card-meta), .about-copy > p {
+  font-family: "DM Sans", system-ui, sans-serif;
+  text-wrap: pretty;
+  line-height: 1.55;
+}
+.hero-description {
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  letter-spacing: -.02em;
+  max-width: 40ch;
+}
+.project-card .project-info p:not(.card-meta), .work-heading p:not(.eyebrow) {
+  font-size: 1rem;
+}
+.about-copy > p { font-size: 1.125rem; }
