@@ -60,39 +60,6 @@ document.addEventListener('DOMContentLoaded', () => {
     doorGrid.appendChild(door);
   }
 
-  const machineButton = document.querySelector('#machineButton');
-  if (machineButton) {
-    const projects = [...document.querySelectorAll('#projects .project-card')];
-    const machineCounter = document.querySelector('#machineCounter');
-    const machineCategory = document.querySelector('#machineCategory');
-    const machineProject = document.querySelector('#machineProject');
-    const machineLink = document.querySelector('#machineLink');
-    let currentProject = 0;
-    let foundSignal = false;
-
-    const showProject = () => {
-      const project = projects[currentProject];
-      const projectName = project.querySelector('h3').textContent;
-      machineCounter.textContent = `${String(currentProject + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}`;
-      machineCategory.textContent = project.querySelector('.card-meta').textContent;
-      machineProject.textContent = projectName;
-      machineLink.href = project.querySelector('.project-link').href;
-      machineLink.setAttribute('aria-label', `Open ${projectName}`);
-    };
-
-    if (projects.length) {
-      showProject();
-      machineButton.addEventListener('click', () => {
-        currentProject = (currentProject + 1) % projects.length;
-        showProject();
-        if (!foundSignal) {
-          foundSignal = true;
-          showToast('EASTER EGG 02/05: Project machine activated. Signal received.');
-        }
-      });
-    }
-  }
-
   const numberDisplay = document.querySelector('#randomNumber');
   const numberButton = document.querySelector('#numberBtn');
   if (numberButton) numberButton.addEventListener('click', () => { numberDisplay.textContent = Math.floor(Math.random() * 900) + 100; });
@@ -120,5 +87,5 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   let logoClicks = 0;
-  document.querySelector('#logoSecret').addEventListener('click', () => { logoClicks += 1; if (logoClicks === 5) { showToast('EASTER EGG 05/05: SYSTEM LOG COMPLETE. Welcome, Jonathan.'); logoClicks = 0; } });
+  document.querySelector('#logoSecret')?.addEventListener('click', () => { logoClicks += 1; if (logoClicks === 5) { showToast('EASTER EGG 05/05: SYSTEM LOG COMPLETE. Welcome, Jonathan.'); logoClicks = 0; } });
 });

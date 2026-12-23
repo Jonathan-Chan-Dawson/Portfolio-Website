@@ -1,0 +1,132 @@
+:root {
+  --paper: #fff5df;
+  --ink: #251933;
+  --pink: #ff6859;
+  --acid: #ffdc69;
+  --muted: #665972;
+}
+.entry-burst, .noise { display: none; }
+body { background-color: var(--paper); }
+.site-header {
+  background: var(--ink);
+  color: var(--paper);
+  gap: 14px;
+  height: auto;
+  min-height: 68px;
+}
+.logo-mark { background: var(--pink); color: var(--ink); }
+.top-tabs { overflow: auto; min-width: 0; }
+.tab { color: inherit; white-space: nowrap; }
+.tab.active, .tab:hover { color: var(--ink); border-radius: 4px; }
+.hero, .arcade-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  padding-block: clamp(48px, 7vw, 95px);
+}
+.hero h1, .library h1, .work-heading h2, .playground h2 {
+  font-family: Impact, 'Arial Black', Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: -.065em;
+  line-height: .94;
+}
+.hero h1 { font-size: min(7.45vw, 90px); }
+.hero h1 em, .library h1 span, .work-heading h2 em { color: #c53d38; }
+.hero-description, #lab p:not(.eyebrow) { font: 1.08rem/1.55 Arial, sans-serif; max-width: 61ch; }
+.hero-profile { margin-top: 22px; }
+.hero-profile a, .hero-actions a, .library a { font-size: .8rem; }
+.hero-actions .cta { border-radius: 6px; box-shadow: 4px 4px var(--pink); }
+.hero-actions .cta span { color: var(--acid); }
+.cabinet {
+  min-width: 0;
+  width: 100%;
+  border: 3px solid var(--ink);
+  background: #ff805e;
+  padding: clamp(12px, 2vw, 22px);
+  border-radius: 23px;
+  box-shadow: inset 0 5px #ffb77a, inset 0 -7px #d34842, 6px 8px var(--ink);
+}
+.marquee, .deck { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.marquee { justify-content: space-between; margin: 0 0 13px; }
+.marquee strong { font: 900 italic clamp(1.25rem, 2.3vw, 1.8rem)/1 Arial,sans-serif; letter-spacing: -.055em; }
+.marquee a, .marquee span, .deck output { color: var(--ink); font-size: .72rem; font-weight: bold; }
+.cabinet canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--ink);
+  border: 7px solid var(--ink);
+  border-radius: 13px;
+  image-rendering: pixelated;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cabinet canvas:focus-visible { outline: 3px solid white; }
+.deck { margin-top: 15px; }
+.deck output { margin-left: auto; }
+.deck button, .trace button, .trace select {
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font: bold .8rem monospace;
+  cursor: pointer;
+  box-shadow: 0 3px var(--ink);
+}
+.deck .play, #step { background: var(--acid); }
+.deck button:active, .trace button:active { transform: translateY(2px); box-shadow: none; }
+button:disabled { opacity: .55; cursor: default; }
+.guide { margin: 16px 0 5px; font-size: .75rem; line-height: 1.45; }
+.project-card { background: #fff9ed; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; }
+.project-art { isolation: isolate; }
+.project-card:hover, .project-card:focus-within { box-shadow: 5px 6px var(--ink); }
+.project-card .project-link:focus-visible:after { outline-offset: -4px; }
+.project-card .project-info h3 { font: 900 1.8rem/1.1 Arial, sans-serif; letter-spacing: -.05em; }
+.project-card .project-info p:not(.card-meta) { font: 1rem/1.5 Arial, sans-serif; }
+.project-card .card-meta { font-size: .68rem !important; }
+.work-heading h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+.about-band h2 em { color: var(--acid); }
+.playground.container { padding-top: 0; }
+.playground .library h1 { font-size: clamp(3.5rem, 7vw, 6rem); margin: 0; }
+.library a { color: inherit; }
+#games { display: grid; gap: 6px; margin: 24px 0; }
+#games button {
+  text-align: left;
+  cursor: pointer;
+  font: bold .9rem monospace;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+}
+#games button[aria-pressed=true], #games button:hover { background: var(--ink); color: var(--acid); }
+#lab, #toys { border-top: 2px solid; padding-top: 45px; scroll-margin-top: 125px; }
+.playground h2 { font-size: clamp(2.3rem, 5vw, 4rem); margin: 0 0 25px; }
+.lesson { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; align-items: center; margin: 25px 0; }
+.lesson pre { min-width: 0; overflow: auto; background: var(--ink); color: #ffecb6; margin: 0; padding: 24px; border-radius: 12px; font-size: clamp(.74rem, 1.4vw, 1rem); line-height: 1.65; }
+#cells { display: flex; gap: 4px; margin: 22px 0; }
+#cells span { flex: 1; padding: 9px 0; text-align: center; border: 1px solid; border-radius: 4px; }
+#cells .discard { opacity: .32; text-decoration: line-through; }
+#cells .mid { background: var(--acid); }
+#toys { margin-top: 60px; }
+@media(max-width: 880px) {
+  .site-header .status { display: none; }
+  .hero, .arcade-layout { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(3rem, 14vw, 6rem); }
+  .cabinet { max-width: 610px; justify-self: center; }
+  .lesson { grid-template-columns: minmax(0, 1fr); }
+  #games { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #games button { font-size: .76rem; padding: 10px 7px; }
+  .hero-intro { letter-spacing: .035em; }
+  .arcade-layout { padding-top: 32px; }
+}
+@media(max-width: 480px) {
+  .deck button { padding: 9px; }
+  .deck output { font-size: .65rem; }
+  .lesson pre { padding: 12px; }
+  .hero-profile { gap: 10px; }
+  .playground .tools-grid.view-all { grid-template-columns: 1fr; }
+}
