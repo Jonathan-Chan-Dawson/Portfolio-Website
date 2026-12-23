@@ -26,10 +26,10 @@ body { background-color: var(--paper); }
   padding-block: clamp(48px, 7vw, 95px);
 }
 .hero h1, .library h1, .work-heading h2, .playground h2 {
-  font-family: Impact, 'Arial Black', Arial, sans-serif;
-  font-weight: 900;
-  letter-spacing: -.065em;
-  line-height: .94;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1;
 }
 .hero h1 { font-size: min(7.45vw, 90px); }
 .hero h1 em, .library h1 span, .work-heading h2 em { color: #c53d38; }
