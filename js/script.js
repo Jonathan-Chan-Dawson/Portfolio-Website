@@ -1,4 +1,29 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const navigation = document.querySelector('.top-tabs');
+  if (navigation) {
+    const menu = document.createElement('button');
+    menu.type = 'button';
+    menu.className = 'mobile-menu';
+    navigation.id = 'mainNavigation';
+    menu.setAttribute('aria-controls', navigation.id);
+    const setMenu = open => {
+      menu.textContent = open ? 'Close ×' : 'Menu ☰';
+      menu.setAttribute('aria-expanded', String(open));
+      navigation.classList.toggle('expanded', open);
+    };
+    setMenu(false);
+    navigation.before(menu);
+    menu.onclick = () => setMenu(!navigation.classList.contains('expanded'));
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navigation.classList.contains('expanded')) {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+  }
   const toast = document.querySelector('#toast');
   const showToast = (message) => {
     toast.textContent = message;

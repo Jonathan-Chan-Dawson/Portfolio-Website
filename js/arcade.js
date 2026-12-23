@@ -7,8 +7,8 @@
   const games = document.querySelector('#games');
   const titles = [
     ['Sunset Sprint', 'Space or tap to jump over the rocks.'],
-    ['Meteor Drift', 'Move with ← → or tap a lane. Avoid the meteors.'],
-    ['Star Harvest', 'Move with ← → or tap a lane. Catch stars and avoid red mines.'],
+    ['Meteor Drift', 'Tap, drag or use ← → to dodge the meteors.'],
+    ['Star Harvest', 'Tap, drag or use ← → to catch stars and avoid red mines.'],
     ['Flash Point', 'Tap the target as many times as possible in 20 seconds.'],
     ['Twin Signals', 'Flip two tiles at a time. Match all eight pairs in as few turns as possible.'],
     ['Light Switch', 'Tap a tile to flip it and its neighbors. Light the whole grid.']
@@ -17,6 +17,8 @@
   let game = 0, state, score, best, elapsed, last, frame, result;
   let height, velocity, rocks, delay, lane, falling, target, board, open, matched, wait, cursor;
   const rand = n => Math.floor(Math.random() * n);
+  // Use a nearly square screen for the tile games to keep each target thumb-sized.
+  const gridLeft = 36;
   const box = (x,y,w,h,color) => {
     ctx.fillStyle = color;
     ctx.fillRect(Math.round(x), Math.round(y), w, h);
@@ -97,6 +99,7 @@
     if(game===5) {
       board.fill(true);
       for(let i=0;i<9;i++) flip(rand(16));
+      if(board.every(Boolean)) flip(5);
     }
   }
   function draw() {
@@ -113,7 +116,7 @@
         label(Math.ceil(20-elapsed)+'s',450,25,16,gold,'right');
       } else {
         board.forEach((v,i)=>{
-          const x=116+i%4*63, y=38+Math.floor(i/4)*63;
+          const x=gridLeft+i%4*63, y=38+Math.floor(i/4)*63;
           const visible=open.includes(i)||matched.has(i);
           box(x,y,58,58,game===5?(v?gold:'#51436a'):(matched.has(i)?aqua:visible?gold:'#674e85'));
           if(game===4) label(visible?'ABCDEFGH'[v]:'?',x+29,y+38,26,visible?ink:cream);
@@ -128,8 +131,8 @@
       const y=state==='ready'&&game===0?63:145;
       const message=state==='ready'?'▶ PLAY':state==='paused'?'PAUSED':result;
       const width=state==='ready'?112:300;
-      box(240-width/2,y-23,width,42,ink);
-      label(message,240,y+5,18,gold);
+      box((canvas.width-width)/2,y-23,width,42,ink);
+      label(message,canvas.width/2,y+5,18,gold);
     }
   }
   function finish(message) {
@@ -141,6 +144,7 @@
     controls();
   }
   function controls() {
+    canvas.classList.toggle('playing', state==='running');
     play.textContent=state==='ready'?'Play':state==='ended'?'Replay':'Restart';
     pause.disabled=!['running','paused'].includes(state);
     pause.textContent=state==='paused'?'Resume':'Pause';
@@ -192,6 +196,10 @@
     frame=requestAnimationFrame(tick);
   }
   function start() {
+    const bounds = panel.getBoundingClientRect();
+    if (bounds.bottom > window.innerHeight || bounds.top < 65) {
+      panel.scrollIntoView({block:'center', behavior:'instant'});
+    }
     cancelAnimationFrame(frame); reset(); resume();
     canvas.focus({preventScroll:true});
   }
@@ -211,8 +219,8 @@
         score++; target=[35+rand(410),65+rand(200)];
       }
     } else {
-      if(x<116||x>=368||y<38||y>=290) return;
-      cursor=Math.floor((x-116)/63)+4*Math.floor((y-38)/63);
+      if(x<gridLeft||x>=gridLeft+252||y<38||y>=290) return;
+      cursor=Math.floor((x-gridLeft)/63)+4*Math.floor((y-38)/63);
       if(game===5) {
         flip(cursor); score++;
         if(board.every(Boolean)) finish('ALL LIT · '+score+' MOVES');
@@ -229,11 +237,26 @@
     }
     draw();
   }
-  canvas.addEventListener('pointerdown',e=>{
+  function point(e) {
     const rect=canvas.getBoundingClientRect();
+    return [(e.clientX-rect.left-canvas.clientLeft)*canvas.width/canvas.clientWidth,
+            (e.clientY-rect.top-canvas.clientTop)*canvas.height/canvas.clientHeight];
+  }
+  canvas.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary || e.button!==0 || state!=='running') return;
     canvas.focus({preventScroll:true});
-    act((e.clientX-rect.left-canvas.clientLeft)*480/canvas.clientWidth,
-        (e.clientY-rect.top-canvas.clientTop)*300/canvas.clientHeight);
+    canvas.setPointerCapture(e.pointerId);
+    act(...point(e));
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(state==='running' && (game===1 || game===2) && canvas.hasPointerCapture(e.pointerId)) {
+      act(...point(e));
+    }
+  });
+  // A swipe past an idle cabinet should scroll the page without starting a round.
+  canvas.addEventListener('click',()=>{
+    if(state==='ready') start();
+    else if(state==='paused') toggle();
   });
   canvas.addEventListener('keydown',e=>{
     const keys={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4};
@@ -245,12 +268,13 @@
       if(game===1||game===2) lane=Math.max(0,Math.min(4,lane+Math.sign(keys[e.key])));
       if(game>=4) cursor=(cursor+keys[e.key]+16)%16;
     } else if(!e.repeat && game!==3) {
-      if(game===0 || game>=4) act(145+cursor%4*63,67+Math.floor(cursor/4)*63);
+      if(game===0 || game>=4) act(gridLeft+29+cursor%4*63,67+Math.floor(cursor/4)*63);
     }
   });
   function select(i) {
     cancelAnimationFrame(frame);
     game=i; state='ready'; reset(); best=null;
+    canvas.width = i>=4 ? 320 : 480;
     try {
       const value=localStorage.getItem('jd-arcade-'+game);
       if(value!==null) best=Number(value);

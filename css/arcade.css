@@ -61,6 +61,16 @@ body { background-color: var(--paper); }
   image-rendering: pixelated;
   cursor: pointer;
   touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+  max-width: calc(120svh - 220px);
+  margin-inline: auto;
+}
+.cabinet canvas.playing { touch-action: none; }
+.cabinet canvas[width="320"] { max-width: min(410px, calc(100svh - 195px)); }
+.deck button, #games button, .trace button, .trace select, .tool-tabs button {
+  min-height: 44px;
+  touch-action: manipulation;
 }
 .cabinet canvas:focus-visible { outline: 3px solid white; }
 .deck { margin-top: 15px; }
@@ -129,4 +139,47 @@ button:disabled { opacity: .55; cursor: default; }
   .lesson pre { padding: 12px; }
   .hero-profile { gap: 10px; }
   .playground .tools-grid.view-all { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  body .container { padding-inline: 16px; }
+  .hero, .arcade-layout { padding-block: 26px 42px; gap: 22px; }
+  .hero .hero-intro { margin-bottom: 14px; }
+  .hero .hero-description { margin: 16px 0; font-size: 1rem; }
+  .hero-profile { margin-top: 16px; padding-top: 12px; }
+  .hero-profile a, .library a { display: inline-block; padding-block: 8px; }
+  .cabinet { padding: 10px 10px 13px; box-shadow: inset 0 3px #ffb77a, 3px 5px var(--ink); }
+  .cabinet canvas { border-width: 4px; }
+  .marquee { margin-bottom: 9px; }
+  .marquee a { padding-block: 6px; }
+  .deck { gap: 6px; margin-top: 10px; }
+  .deck button { min-width: 70px; }
+  .guide { margin: 12px 0 0; }
+  .playground .library h1 { font-size: 2.8rem; }
+  .library .eyebrow { margin-bottom: 8px; }
+  #games { margin: 14px 0 4px; }
+  #games button { font-size: clamp(.69rem,3.2vw,.85rem); padding: 6px; }
+  .project-card .item-art { height: 278px; }
+  .item-art .item-orbit-tag { display: none; }
+  .item-art .item-wordmark { bottom: 35px; }
+  .item-art .item-art-footer { bottom: 13px; left: 18px; }
+  .project-card .project-source { padding-block: 12px; font-size: .78rem; }
+  .project-card .wonder-compass { display: none; }
+  .project-card .habit-folder { left: 25%; padding: 10px; }
+  .project-card .habit-badge { left: 72%; }
+  .playground .tool-tabs { flex-wrap: wrap; }
+  .playground .tool-panel { padding: 16px; overflow-wrap: anywhere; }
+  .playground .terminal-input input { min-width: 0; }
+  .playground input, .playground select { font-size: 16px; }
+  .playground .number-display { font-size: 4rem; }
+  .lesson pre { font-size: clamp(.65rem, 3.1vw, .85rem); }
+  .contact-band .contact-link { font-size: clamp(.75rem, 3.7vw, .9rem); }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  body .site-header { position: static; }
+  .cabinet { padding: 8px 12px; }
+  .cabinet .marquee, .cabinet .guide { margin: 3px 0; }
+  .cabinet .marquee strong { font-size: 1rem; }
+  .deck { margin-top: 6px; }
+  .cabinet canvas { max-width: max(220px, calc(160svh - 235px)); }
+  .cabinet canvas[width="320"] { max-width: max(175px, calc(100svh - 140px)); }
 }
