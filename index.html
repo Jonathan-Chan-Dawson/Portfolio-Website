@@ -3,43 +3,37 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>JONATHAN DAWSON // Portfolio</title>
+  <title>Jonathan Dawson — Software engineering at Auburn</title>
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/home.css" />
   <link rel="stylesheet" href="css/arcade.css" />
+  <link rel="stylesheet" href="css/home.css" />
 </head>
-<body>
-  <div class="entry-burst" aria-hidden="true"></div>
-  <div class="noise" aria-hidden="true"></div>
+<body class="portfolio">
+
 
   <header class="site-header">
-    <a class="logo" href="#top" aria-label="Jonathan Dawson home"><span class="logo-mark">J</span><span>JONATHAN<span class="blink">_</span></span></a>
+    <a class="logo" href="#top" aria-label="Jonathan Dawson home"><span class="logo-mark">JD</span><span>Jonathan Dawson</span></a>
     <nav class="top-tabs" aria-label="Main navigation">
-      <a class="tab active" href="#top">01 / Home</a>
-      <a class="tab" href="#projects">02 / Work</a>
-      <a class="tab" href="pages/vault.html">03 / Vault</a>
-      <a class="tab" href="pages/playground.html">04 / Arcade</a>
+      <a class="tab" href="#about">About</a>
+      <a class="tab" href="#projects">Work</a>
+      <a class="tab" href="pages/vault.html">Vault</a>
+      <a class="tab" href="pages/playground.html">Arcade</a>
       <a class="tab" href="pages/playground.html#lab">Code Lab</a>
-      <a class="tab" href="#contact">05 / Contact</a>
-      <a class="tab" href="https://drive.google.com/file/d/1cuoy-s5VerJdtNj6G7zSnoQ1IUao88Oj/view" target="_blank" rel="noreferrer">06 / Resume</a>
+      <a class="tab" href="#contact">Contact</a>
+      <a class="tab" href="https://drive.google.com/file/d/1cuoy-s5VerJdtNj6G7zSnoQ1IUao88Oj/view" target="_blank" rel="noreferrer">Résumé ↗</a>
     </nav>
-    <div class="status"><i></i> ONLINE</div>
+
   </header>
 
   <main id="top">
     <section class="hero container" aria-labelledby="heroTitle">
-      <div class="hero-copy reveal">
-        <p class="eyebrow hero-intro">AUBURN UNIVERSITY <span></span> SOFTWARE ENGINEERING</p>
-        <h1 id="heroTitle">Jonathan<br /><em>Dawson.</em></h1>
-        <p class="hero-description">I build apps that get friends out of the group chat and games that make you late for class.</p>
+      <div class="hero-copy">
+        <h1 id="heroTitle">Hey, I’m<br /><em>Jonathan.</em></h1>
+        <p class="hero-description">I study software engineering at Auburn. I make apps for the parts of college life that get a little messy, like getting six friends to agree on dinner.</p>
+        <p class="aside">I also put a game on my résumé site. Try to beat your first run.</p>
         <div class="hero-actions">
-          <a class="cta" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
-          <a class="text-link" href="https://drive.google.com/file/d/1cuoy-s5VerJdtNj6G7zSnoQ1IUao88Oj/view" target="_blank" rel="noreferrer">Resume ↗</a>
-        </div>
-        <div class="hero-profile">
-          <a href="pages/playground.html#lab">Learn Python →</a>
-          <a href="https://github.com/Jonathan-Chan-Dawson" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/jonathandawson66engineer" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a class="cta" href="#projects">See what I’ve built ↓</a>
+          <a class="text-link" href="https://github.com/Jonathan-Chan-Dawson" target="_blank" rel="noreferrer">GitHub ↗</a>
         </div>
       </div>
       <div class="cabinet" data-arcade>
@@ -50,19 +44,48 @@
       </div>
     </section>
 
-    <section id="projects" class="container section-block">
-      <div class="work-heading">
-        <div><p class="eyebrow">THE WORKBENCH</p><h2>Personal <em>projects.</em></h2></div>
-        <div class="work-heading-aside"><p>From finding your keys to figuring out what to do on a free Saturday.</p><a class="text-link" href="#hackathons">Hackathon work ↓</a></div>
+    <section id="projects" class="container chapter">
+      <div class="feature">
+        <div class="feature-copy">
+          <h2>“We should hang out.”</h2>
+          <p class="lead">That’s usually where the group chat stalls.</p>
+          <p>I split the problem into two apps. <strong>Detour</strong> picks something to do based on your time, budget and group. <strong>Squad Beacon</strong> gives that idea a time, a place and a way for friends to say they’re in.</p>
+          <p>The part I like best is the handoff. You can take an idea from Detour into Squad Beacon, edit the invitation and decide who gets it.</p>
+          <div class="paired-links">
+            <div class="project-actions"><a class="project-link" href="https://detour-flame.vercel.app/" target="_blank" rel="noreferrer" aria-label="Visit Detour">Open Detour ↗</a><a class="project-source" href="https://github.com/Jonathan-Chan-Dawson/Detour" target="_blank" rel="noreferrer" aria-label="Detour source on GitHub">GitHub ↗</a></div>
+            <div class="project-actions"><a href="https://squad-beacon.vercel.app/" class="project-link" target="_blank" rel="noreferrer" aria-label="Visit Squad Beacon">Open Squad Beacon ↗</a><a href="https://github.com/Jonathan-Chan-Dawson/Squad-Beacon" class="project-source" target="_blank" rel="noreferrer" aria-label="Squad Beacon source on GitHub">GitHub ↗</a></div>
+          </div>
+        </div>
+        <div class="sampler">
+          <div class="ticket">
+            <div class="ticket-head"><strong>Detour</strong><span>Saturday edition</span></div>
+            <div class="ticket-scene" aria-hidden="true">
+              <span class="sun"></span><span class="ridge"></span><span class="road"></span>
+              <span class="pine"></span><span class="pine second"></span>
+            </div>
+            <div class="ticket-body" aria-live="polite">
+              <h3 id="outing">The $5 picnic</h3>
+              <p id="brief">Everyone brings one snack under $5. No two people can bring the same thing.</p>
+              <p id="invite" hidden></p>
+            </div>
+            <div class="ticket-controls">
+              <button id="roll">Roll again ↻</button>
+              <button id="preview">Preview invite →</button>
+            </div>
+          </div>
+          <small>Try a sample plan here. Nothing gets sent.</small>
+        </div>
       </div>
-      <div class="projects-grid" id="projectsGrid">
-        <article class="project-card featured" data-category="web"><div class="project-art art-one dragon-art" role="img" aria-label="Dragon Focus emblem and wordmark"><span class="dragon-art-kicker">FOCUS YOUR FIRE</span><svg class="dragon-emblem" viewBox="0 0 180 180" aria-hidden="true"><circle class="dragon-seal" cx="90" cy="90" r="82"></circle><circle class="dragon-seal-ring" cx="90" cy="90" r="73"></circle><path class="dragon-silhouette" d="M43 143c13-12 17-26 10-41L37 91l22-3c-2-13 2-25 11-34L52 39l30 8c8-11 20-17 34-16l-10 15c16-2 29 4 38 14l18 3-15 11c10 9 14 20 10 31l15 8-23 7c-8 12-21 19-36 20l-12 18-13-17c-17 3-33 1-45 2z"></path><path class="dragon-detail" d="M106 52c16 3 27 13 31 26m-29 31c12 2 23 0 33-5m-47-35 11 8m16-3 10-7m-39 56 18 1"></path><path class="dragon-muzzle" d="m143 91 15 4-14 5"></path><circle class="dragon-eye" cx="128" cy="79" r="4"></circle><path class="dragon-flame" d="M50 118c-9 5-15 12-18 21 9-1 16-4 22-10"></path></svg><span class="dragon-wordmark"><strong>DRAGON</strong><span>FOCUS APP</span></span><span class="dragon-art-footer">BUILD YOUR MOMENTUM</span></div><div class="project-info"><p class="card-meta">PRODUCTIVITY APP</p><h3>Dragon Focus App</h3><p>Turn a study session into a game. I built Dragon Focus with TypeScript, Expo, and React Native.</p><div class="project-actions"><a href="https://dragon-focus-v2.vercel.app/" class="project-link" target="_blank" rel="noreferrer" aria-label="Visit Dragon Focus App">Try it &rarr;</a><a href="https://github.com/Jonathan-Chan-Dawson/DragonFocus-v2" class="project-source" target="_blank" rel="noreferrer" aria-label="Dragon Focus App source on GitHub">GitHub ↗</a></div></div></article>
-        <article class="project-card" data-category="web"><div class="project-art beacon-art" role="img" aria-label="A glowing beacon connecting friends on a map"><span class="beacon-coordinate coordinate-top">34.7304° N / 86.5861° W</span><span class="beacon-mapline mapline-one"></span><span class="beacon-mapline mapline-two"></span><span class="beacon-radar"><i></i><i></i><i></i></span><span class="beacon-pin"><span></span></span><span class="beacon-node node-one">J</span><span class="beacon-node node-two">+</span><span class="beacon-title">SQUAD<br /><strong>BEACON</strong></span><span class="beacon-coordinate coordinate-bottom">CREW SIGNAL // LIVE</span></div><div class="project-info"><p class="card-meta">SOCIAL PLANNING APP</p><h3>Squad Beacon</h3><p>Give &ldquo;we should hang out&rdquo; a time and a place. Drop a beacon on the map and see who&rsquo;s in.</p><div class="project-actions"><a href="https://squad-beacon.vercel.app/" class="project-link" target="_blank" rel="noreferrer" aria-label="Visit Squad Beacon">Try it &rarr;</a><a href="https://github.com/Jonathan-Chan-Dawson/Squad-Beacon" class="project-source" target="_blank" rel="noreferrer" aria-label="Squad Beacon source on GitHub">GitHub ↗</a></div></div></article>
-        <article class="project-card item-card" data-category="web">
-          <div class="project-art item-art" role="img" aria-label="A collection of remembered belongings with a key located in the entryway">
+    </section>
+
+    <section class="container chapter personal">
+      <h2>Between classes</h2>
+      <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-art item-art" role="img" aria-label="A collection of remembered belongings with a key located in the entryway">
             <span class="item-art-kicker">A LITTLE LESS LOST</span>
             <div class="item-memory" aria-hidden="true">
-              <span class="item-memory-label">MEMORY_001 / FOUND</span>
+              <span class="item-memory-label">MEMORY_0FOUND</span>
               <svg class="item-key" viewBox="0 0 160 100" fill="none"><circle cx="47" cy="45" r="26" stroke="currentColor" stroke-width="10"/><circle cx="47" cy="45" r="7" fill="currentColor"/><path d="M73 45h65v17h-17V45m-17 0v14" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/></svg>
               <span class="item-memory-name">Everyday keys</span>
               <span class="item-memory-place">⌖ Entryway / blue tray</span>
@@ -72,64 +95,76 @@
             <span class="item-wordmark">ITEM<span>-NESIA</span></span>
             <span class="item-art-footer">SNAP IT. STASH IT. FIND IT.</span>
           </div>
-          <div class="project-info">
-            <p class="card-meta">PERSONAL INVENTORY APP</p>
-            <h3>Item-nesia</h3>
-            <p>Where did I put that? Snap a photo, save the hiding spot, and search for it next time.</p>
-            <div class="project-actions"><a href="https://item-nesia.vercel.app/" class="project-link" target="_blank" rel="noreferrer" aria-label="Visit Item-nesia">Try it &rarr;</a><a href="https://github.com/Jonathan-Chan-Dawson/Item-Nesia" class="project-source" target="_blank" rel="noreferrer" aria-label="Item-nesia source on GitHub">GitHub ↗</a></div>
-          </div>
-        </article>
-        <article class="project-card detour-card" data-category="web">
-          <div class="project-art detour-art" aria-hidden="true">
-            <div class="detour-route"></div><div class="detour-die"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="detour-wordmark">DETOUR<span>ROLL FOR ADVENTURE</span></div>
-          </div>
-          <div class="project-info">
-            <p class="card-meta">ACTIVITY DISCOVERY APP</p><h3>Detour</h3>
-            <p>Got a free afternoon? Set a budget, pick your crew, and roll the dice for a surprise adventure.</p>
-            <div class="project-actions"><a class="project-link" href="https://detour-flame.vercel.app/" target="_blank" rel="noreferrer" aria-label="Visit Detour">Try it &rarr;</a><a class="project-source" href="https://github.com/Jonathan-Chan-Dawson/Detour" target="_blank" rel="noreferrer" aria-label="Detour source on GitHub">GitHub ↗</a></div>
-          </div>
-        </article>
+            <div class="project-info">
+              <h3>Item-nesia</h3>
+              <p class="question">Where did I put the spare key?</p>
+              <p>A folder called “Keys” doesn’t tell me which drawer to open. I kept folders and physical places separate, so I can file something under “Camping” and still find it on a shelf in the garage.</p>
+              <div class="project-actions"><a href="https://item-nesia.vercel.app/" class="project-link" target="_blank" rel="noreferrer" aria-label="Visit Item-nesia">Open Item-nesia ↗</a><a href="https://github.com/Jonathan-Chan-Dawson/Item-Nesia" class="project-source" target="_blank" rel="noreferrer" aria-label="Item-nesia source on GitHub">GitHub ↗</a></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-art art-one dragon-art" role="img" aria-label="Dragon Focus emblem and wordmark"><span class="dragon-art-kicker">FOCUS YOUR FIRE</span><svg class="dragon-emblem" viewBox="0 0 180 180" aria-hidden="true"><circle class="dragon-seal" cx="90" cy="90" r="82"></circle><circle class="dragon-seal-ring" cx="90" cy="90" r="73"></circle><path class="dragon-silhouette" d="M43 143c13-12 17-26 10-41L37 91l22-3c-2-13 2-25 11-34L52 39l30 8c8-11 20-17 34-16l-10 15c16-2 29 4 38 14l18 3-15 11c10 9 14 20 10 31l15 8-23 7c-8 12-21 19-36 20l-12 18-13-17c-17 3-33 1-45 2z"></path><path class="dragon-detail" d="M106 52c16 3 27 13 31 26m-29 31c12 2 23 0 33-5m-47-35 11 8m16-3 10-7m-39 56 18 1"></path><path class="dragon-muzzle" d="m143 91 15 4-14 5"></path><circle class="dragon-eye" cx="128" cy="79" r="4"></circle><path class="dragon-flame" d="M50 118c-9 5-15 12-18 21 9-1 16-4 22-10"></path></svg><span class="dragon-wordmark"><strong>DRAGON</strong><span>FOCUS APP</span></span><span class="dragon-art-footer">BUILD YOUR MOMENTUM</span></div>
+            <div class="project-info">
+              <h3>Dragon Focus</h3>
+              <p class="question">What would get me to start studying?</p>
+              <p>I gave a study session a game loop. Finishing a task moves the game forward, and the app remembers that progress when I come back. I built it with React Native, Expo and TypeScript.</p>
+              <div class="project-actions"><a href="https://dragon-focus-v2.vercel.app/" class="project-link" target="_blank" rel="noreferrer" aria-label="Visit Dragon Focus App">Open Dragon Focus ↗</a><a href="https://github.com/Jonathan-Chan-Dawson/DragonFocus-v2" class="project-source" target="_blank" rel="noreferrer" aria-label="Dragon Focus App source on GitHub">GitHub ↗</a></div>
+            </div>
+          </article>
       </div>
-      <section id="hackathons" class="hackathon-section" aria-labelledby="hackathonTitle">
-        <div class="work-heading hackathon-heading">
-          <div><p class="eyebrow">TEAM BUILDS / RAPID PROTOTYPES</p><h2 id="hackathonTitle">Hackathon <em>projects.</em></h2></div>
-          <p>A few teammates, a ticking clock, and a demo to pull off. Here&rsquo;s what we built together.</p>
-        </div>
-        <div class="projects-grid hackathon-grid">
-        <article class="project-card wonder-card" data-category="web">
-          <div class="project-art wonder-art" aria-hidden="true">
+    </section>
+
+    <section id="hackathons" class="container chapter hacks">
+      <h2>Hackathons</h2>
+      <p class="lead">Two team projects, and the ideas we built our demos around.</p>
+      <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-art wonder-art" aria-hidden="true">
             <div class="wonder-map"><span class="wonder-node wonder-node-first">01 <b>Discover</b></span><span class="wonder-node wonder-node-second">02 <b>Practice</b></span><span class="wonder-node wonder-node-third">03 <b>Explore</b></span><span class="wonder-compass">✳</span></div>
             <div class="wonder-wordmark">Wonderfield<span>FOLLOW YOUR CURIOSITY.</span></div>
           </div>
-          <div class="project-info">
-            <p class="card-meta"><span class="hackathon-tag">HACKATHON BUILD</span> / INTERACTIVE LEARNING APP</p><h3>Wonderfield</h3>
-            <p>Type in a topic and explore a map of short lessons, quizzes, and simulations. You pick the route.</p>
-            <div class="project-actions"><a class="project-link" href="https://wonderfield-web.vercel.app/" target="_blank" rel="noreferrer" aria-label="Visit Wonderfield">Try it &rarr;</a><a class="project-source" href="https://github.com/Jonathan-Chan-Dawson/Wonderfield" target="_blank" rel="noreferrer" aria-label="Wonderfield source on GitHub">GitHub ↗</a><a class="project-source" href="https://wonderfield-ten.vercel.app/" target="_blank" rel="noreferrer" aria-label="Wonderfield alternate deployment">Alternate demo ↗</a></div>
-          </div>
-        </article>
-        <article class="project-card hackathon-card" data-category="web">
-          <div class="project-art habit-art" aria-hidden="true">
+            <div class="project-info">
+              <h3>Wonderfield</h3>
+              <p class="question">What if a lesson had a map?</p>
+              <p>Try “Teach me minimax in Python.” You can trace a game tree, try a quiz and move the activities around on a canvas. The demo uses curated lessons, so it works without an AI service.</p>
+              <div class="project-actions"><a class="project-link" href="https://wonderfield-web.vercel.app/" target="_blank" rel="noreferrer" aria-label="Visit Wonderfield">Open Wonderfield ↗</a><a class="project-source" href="https://github.com/Jonathan-Chan-Dawson/Wonderfield" target="_blank" rel="noreferrer" aria-label="Wonderfield source on GitHub">GitHub ↗</a><a class="project-source" href="https://wonderfield-ten.vercel.app/" target="_blank" rel="noreferrer" aria-label="Wonderfield alternate deployment">Alternate demo ↗</a></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-art habit-art" aria-hidden="true">
             <div class="habit-folder"><span>CASE FILE / 001</span><div><i></i><i></i><i></i></div><b>THE HABIT CASE</b></div>
             <div class="habit-badge"><span>HABIT</span><strong>★</strong><span>POLICE</span></div>
             <div class="habit-art-note">OBSERVE. INVESTIGATE. IMPROVE.</div>
           </div>
-          <div class="project-info">
-            <p class="card-meta"><span class="hackathon-tag">HACKATHON BUILD</span> / AI &amp; BEHAVIOR CHANGE</p><h3>Habit Police</h3>
-            <p>Catch yourself scrolling at 2 a.m.? File a report, investigate the trigger, and take on a mission to break the pattern.</p>
-            <div class="project-actions"><a class="project-link" href="https://habit-police.vercel.app/" target="_blank" rel="noreferrer" aria-label="Visit Habit Police">Try it &rarr;</a><a class="project-source" href="https://github.com/Jonathan-Chan-Dawson/Habit-Police" target="_blank" rel="noreferrer" aria-label="Habit Police source on GitHub">GitHub ↗</a></div>
-          </div>
-        </article>
-        </div>
-      </section>
+            <div class="project-info">
+              <h3>Habit Police</h3>
+              <p class="question">What if a habit left clues?</p>
+              <p>Our team made a detective game out of a daily journal. A single late night is one clue. When the pattern appears on three different days, you can open a case and try a mission to change it.</p>
+              <div class="project-actions"><a class="project-link" href="https://habit-police.vercel.app/" target="_blank" rel="noreferrer" aria-label="Visit Habit Police">Open Habit Police ↗</a><a class="project-source" href="https://github.com/Jonathan-Chan-Dawson/Habit-Police" target="_blank" rel="noreferrer" aria-label="Habit Police source on GitHub">GitHub ↗</a></div>
+            </div>
+          </article>
+      </div>
     </section>
 
-    <section id="about" class="about-band"><div class="container about-layout"><div><p class="eyebrow">THE SHORT VERSION</p><h2>Curious by<br /><em>default.</em></h2></div><div class="about-copy"><p>I study software engineering at Auburn. I like figuring out how a little play can make everyday tasks easier. That&rsquo;s how a habit tracker became a detective game.</p><div class="skill-list"><span>TYPESCRIPT</span><span>REACT NATIVE</span><span>EXPO</span><span>PYTHON</span><span>GIT</span></div></div></div></section>
-
-    <section id="contact" class="contact-band"><div class="container contact-layout"><div><p class="eyebrow">GET IN TOUCH</p><h2>Have an idea<br /><em>in mind?</em></h2></div><div class="contact-links"><a class="contact-link" href="mailto:jonabusiness66@gmail.com">jonabusiness66@gmail.com <span>&rarr;</span></a><a class="contact-link" href="https://github.com/Jonathan-Chan-Dawson" target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a class="contact-link" href="https://www.linkedin.com/in/jonathandawson66engineer" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a><a class="contact-link" href="tel:+12053706647">(205) 370-6647 <span>↗</span></a><a class="contact-link" href="https://drive.google.com/file/d/1cuoy-s5VerJdtNj6G7zSnoQ1IUao88Oj/view" target="_blank" rel="noreferrer">View resume <span>&rarr;</span></a><small class="contact-note">U.S. Citizen</small></div></div></section>
+    <section id="about" class="container chapter closing">
+      <div>
+        <h2>Off the clock</h2>
+        <p>When I’m curious about how something works, I like to make a version I can play with. That’s how a binary search example ended up next to six arcade games.</p>
+        <a href="pages/playground.html#lab">Step through the Python example ↗</a>
+      </div>
+      <div id="contact">
+        <h2>Say hello</h2>
+        <a href="mailto:jonabusiness66@gmail.com">jonabusiness66@gmail.com</a>
+        <a href="tel:+12053706647">(205) 370-6647</a>
+        <a href="https://www.linkedin.com/in/jonathandawson66engineer" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="https://drive.google.com/file/d/1cuoy-s5VerJdtNj6G7zSnoQ1IUao88Oj/view" target="_blank" rel="noreferrer">Résumé ↗</a>
+        <small>U.S. Citizen</small>
+      </div>
+    </section>
   </main>
   <footer class="site-footer container"><small>© 2026 JONATHAN DAWSON / Built with curiosity</small><button class="footer-secret" id="logoSecret">[ SYSTEM LOG ]</button></footer>
   <div class="toast" id="toast" role="status"></div>
+  <script src="js/outing.js"></script>
   <script src="js/arcade.js"></script>
   <script src="js/script.js"></script>
 </body>
