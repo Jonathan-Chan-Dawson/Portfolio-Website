@@ -3,24 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Playground // Jonathan Dawson</title>
+  <title>Arcade // Jonathan Dawson</title>
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/playground.css" />
   <link rel="stylesheet" href="../css/arcade.css" />
+  <link rel="stylesheet" href="../css/worlds.css" />
 </head>
-<body>
+<body class="game-room">
   <div class="noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="logo" href="../index.html" aria-label="Jonathan Dawson home"><span class="logo-mark">J</span><span>JONATHAN<span class="blink">_</span></span></a>
     <nav class="top-tabs" aria-label="Main navigation">
-      <a class="tab" href="../index.html">01 / Home</a><a class="tab" href="../index.html#projects">02 / Work</a><a class="tab" href="vault.html">03 / Vault</a><a class="tab active" href="playground.html">04 / Arcade</a><a class="tab" href="../index.html#contact">05 / Contact</a>
-      <a class="tab" href="https://drive.google.com/file/d/1cuoy-s5VerJdtNj6G7zSnoQ1IUao88Oj/view" target="_blank" rel="noreferrer">06 / Resume</a>
-    </nav><div class="status"><i></i> ONLINE</div>
+      <a class="tab" href="../index.html">Home</a><a class="tab" href="../index.html#projects">Work</a><a class="tab" href="vault.html">Vault</a><a class="tab active" href="playground.html">Arcade</a><a class="tab" href="playground.html#lab">Code Lab</a><a class="tab" href="../index.html#contact">Contact</a>
+      <a class="tab" href="https://drive.google.com/file/d/1cuoy-s5VerJdtNj6G7zSnoQ1IUao88Oj/view" target="_blank" rel="noreferrer">Resume</a>
+    </nav>
   </header>
   <main class="container section-block playground">
     <div class="arcade-layout">
       <section class="library">
-        <p class="eyebrow">JONATHAN DAWSON / PLAYGROUND</p>
+        <p class="eyebrow">PLAYER 01</p>
         <h1>Arcade<span>.</span></h1>
         <div id="games" aria-label="Choose a game"></div>
         <a href="#lab">Python lab ↓</a> · <a href="#toys">Extra toys ↓</a>
@@ -33,8 +34,8 @@
       </div>
     </div>
     <section id="lab">
-      <p class="eyebrow">CODE LAB / PYTHON</p>
-      <h2>Find it in half the steps?</h2>
+      <p class="eyebrow">&gt; CODE LAB / PYTHON</p>
+      <h2>Binary search</h2>
       <p>Binary search works on a sorted list. Compare the middle value with your target, then discard the half that can’t contain it. Even a million items take at most 20 comparisons.</p>
       <div class="lesson">
         <pre aria-label="Python binary search example"><code>def find(nums, target):
@@ -64,7 +65,7 @@
     <article class="tool-panel terminal-panel"><div class="tool-title"><span class="tool-number">03</span><h3>Micro Terminal</h3></div><div class="terminal-output" id="terminalOutput"><span>JONATHAN_OS v1.0.5</span><br />Type a message and print it.</div><div class="terminal-input"><span>&gt;</span><input id="terminalInput" value="hello world" aria-label="Terminal message" /><button id="printBtn">PRINT</button></div></article>
     <article class="tool-panel clicker-panel"><div class="tool-title"><span class="tool-number">04</span><h3>Button Economy</h3></div><p>Press button. Gain power. Repeat.</p><div class="clicker-score"><span id="clickCount">0</span><small>CLICKS</small></div><button class="big-click" id="clickButton">CLICK</button><button class="tool-button upgrade-button" id="upgradeButton">Upgrade finger <span>10</span></button><div class="upgrade-status" id="upgradeStatus">Level 0 / +1 per click</div></article>
   </div></main>
-  <footer class="site-footer container"><small>© 2026 JONATHAN DAWSON / Built with curiosity</small><a class="studio-credit" href="https://organization-j-website.vercel.app/">Made by Organization J <span aria-hidden="true">↗</span></a></footer>
+  <footer class="site-footer container"><small>© 2026 JONATHAN DAWSON / Built with curiosity</small><a class="studio-credit" target="_blank" rel="noopener noreferrer" href="https://organization-j-website.vercel.app/">I lead Organization J <span aria-hidden="true">↗</span></a></footer>
   <div class="toast" id="toast" role="status"></div><script src="../js/arcade.js"></script><script src="../js/script.js"></script>
 </body>
 </html>

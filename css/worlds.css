@@ -1,0 +1,75 @@
+.site-header { padding-inline: max(16px, 5vw); }
+.tab { font-size: .82rem; }
+.site-footer { align-items: center; }
+.toast { z-index: 30; pointer-events: none; }
+
+/* The Vault */
+.bunker {
+  --acid: #7afcc1;
+  --ink: #071617;
+  --paper: #e6fff4;
+  --muted: #aad0c3;
+  --line: #355952;
+  color: var(--paper);
+  background: radial-gradient(ellipse at 65% 30%, #133f39, transparent 63%), var(--ink);
+}
+.bunker:before {
+  background-image: linear-gradient(#87fdd009 1px,transparent 1px), linear-gradient(90deg,#87fdd009 1px,transparent 1px);
+}
+.bunker .site-header { background: var(--ink); }
+.bunker .tab { color: inherit; }
+.bunker .tab:is(.active,:hover), .bunker .logo-mark { color: var(--ink); background: var(--acid); }
+.vault-section { padding-block: clamp(32px,5vw,72px); max-width: 1050px; }
+.vault-section h1 { font-size: clamp(2.6rem,8vw,6rem); letter-spacing: -.08em; line-height: 1; margin: 0; }
+.vault-section h1 span, .vault-section .eyebrow, .signals a, .received, .signals output { color: var(--acid); }
+.vault-message { margin: 26px 0 14px; background: #061717; color: var(--acid); font-size: .9rem; }
+.door-grid { gap: clamp(6px,1vw,14px); }
+.bunker .door {
+  height: clamp(86px,11vw,130px);
+  background: linear-gradient(140deg,#21453e,#102323);
+  color: var(--paper);
+  border: 1px solid #537a71;
+  border-radius: 6px;
+  box-shadow: inset 0 -5px #071617, inset 0 2px #71958b55;
+}
+.bunker .door:before { inset: 9px 9px 0; border-color: #77968c66; }
+.bunker .door:after { content: ''; position: absolute; bottom: 18px; left: 20%; width: 28%; height: 2px; background: #060f0f; box-shadow: 0 -5px #060f0f,0 -10px #060f0f; }
+.bunker .door-number { left: 0; width: 100%; top: 22%; font: bold clamp(.66rem,1.2vw,.92rem) monospace; }
+.bunker .door-knob { right: 18%; bottom: 22px; top: auto; box-shadow: 0 0 10px var(--acid); }
+.bunker .door:is(:hover,:focus-visible) { border-color: var(--acid); transform: translateY(-2px); }
+.bunker .door.open { background: #051012; box-shadow: inset 7px 4px 14px #000; color: var(--acid); }
+.door.open .door-knob { background: var(--acid); }
+.signals { margin-top: 36px; border-top: 1px dashed var(--line); }
+.signals h2 { display: flex; justify-content: space-between; font-size: 1.2rem; }
+.signals ol { padding-left: 2rem; font-size: .9rem; line-height: 1.6; }
+.signals li { padding: 6px; }
+
+/* Arcade and Python lab */
+.game-room:before { background: radial-gradient(#25193318 1px,transparent 1px) 0 0/12px 12px; }
+.library .eyebrow { display: flex; align-items: center; gap: 14px; }
+.library .eyebrow:after { content: ''; flex: 1; height: 16px; background: repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/16px 16px; }
+.library h1 { font-style: italic; text-shadow: 3px 3px var(--acid), 6px 6px var(--pink); }
+#games button { border: 1px solid var(--ink); box-shadow: 0 2px var(--ink); }
+#games button[aria-pressed=true] { box-shadow: 4px 3px var(--pink); }
+#lab {
+  background: #191931;
+  color: #fff5df;
+  padding: clamp(16px,3.5vw,42px);
+  border: none;
+  border-radius: 16px;
+}
+#lab .eyebrow, #lab pre { color: #88f6cc; }
+#lab pre { background: #0f1020; }
+#lab button, #lab select { padding: 8px 12px; border: none; border-radius: 4px; font: bold 1rem monospace; cursor: pointer; }
+#step { background: #88f6cc; }
+#cells .mid { color: var(--ink); }
+.tool-panel { background: var(--paper); border: 1px solid var(--ink); border-radius: 10px; }
+.terminal-panel { background: var(--ink); }
+.terminal-output { overflow: auto; overflow-wrap: anywhere; }
+.tool-panel button { min-height: 44px; touch-action: manipulation; }
+@media (max-width: 760px) {
+  .vault-section { padding-inline: 16px; }
+  #cells { gap: 2px; font-size: .75rem; }
+  #lab pre { font-size: clamp(.62rem,2.65vw,.8rem); padding: 10px; }
+  .trace { min-width: 0; }
+}

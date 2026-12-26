@@ -86,13 +86,17 @@
 .portfolio .tab { font: 500 .87rem 'DM Sans', sans-serif; padding: 11px; }
 .portfolio .tab:hover { color: #ffcb87; background: transparent; text-decoration: underline; border-color: transparent; }
 #top { scroll-margin-top: 90px; }
+.aurora .night {
+  --sky: linear-gradient(120deg, transparent 20%, #38e9ae55 40%, #7446fe44 52%, #45ffcc55 65%, transparent 80%),
+         linear-gradient(#101124, #153d53 58%, #498c90 85%, #e7a8ff);
+}
 .night {
   color: var(--paper);
   background:
     url(city.svg) center bottom / max(100%, 860px) 132px no-repeat,
     url(stars.svg) center top / 730px auto repeat,
     radial-gradient(ellipse at 76% 54%, #743d7788, transparent 52%),
-    linear-gradient(#101124, #242047 66%, #653968 85%, #fa886d);
+    var(--sky, linear-gradient(#101124, #242047 66%, #653968 85%, #fa886d));
 }
 .prompt { color: #8cf4d6; font: bold .9rem monospace; margin-bottom: 22px; }
 .prompt:after { content: ''; display: inline-block; width: .55em; height: 1em; margin-left: .5em; vertical-align: middle; background: currentColor; }
@@ -169,6 +173,8 @@
 .closing h2 { margin-bottom: 22px; }
 .closing a, .closing small { width: fit-content; display: block; padding: 7px 0; overflow-wrap: anywhere; max-width: 100%; }
 .site-footer { gap: 16px; flex-wrap: wrap; }
+.footer-secret { min-height: 44px; touch-action: manipulation; }
+.portfolio .toast { bottom: 100px; pointer-events: none; }
 @media(max-width: 880px) {
   .hero, .feature, .closing { grid-template-columns: minmax(0,1fr); gap: 34px; }
   .hero h1 { font-size: clamp(3.8rem,15vw,6rem); }

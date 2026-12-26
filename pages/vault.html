@@ -5,21 +5,36 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Vault // Jonathan Dawson</title>
   <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/worlds.css" />
 </head>
-<body>
+<body class="bunker">
   <div class="noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="logo" href="../index.html" aria-label="Jonathan Dawson home"><span class="logo-mark">J</span><span>JONATHAN<span class="blink">_</span></span></a>
     <nav class="top-tabs" aria-label="Main navigation">
-      <a class="tab" href="../index.html">01 / Home</a><a class="tab" href="../index.html#projects">02 / Work</a><a class="tab active" href="vault.html">03 / Vault</a><a class="tab" href="playground.html">04 / Playground</a><a class="tab" href="../index.html#contact">05 / Contact</a>
-      <a class="tab" href="https://drive.google.com/file/d/1cuoy-s5VerJdtNj6G7zSnoQ1IUao88Oj/view" target="_blank" rel="noreferrer">06 / Resume</a>
-    </nav><div class="status"><i></i> ONLINE</div>
+      <a class="tab" href="../index.html">Home</a><a class="tab" href="../index.html#projects">Work</a><a class="tab active" href="vault.html">Vault</a><a class="tab" href="playground.html">Arcade</a><a class="tab" href="playground.html#lab">Code Lab</a><a class="tab" href="../index.html#contact">Contact</a>
+      <a class="tab" href="https://drive.google.com/file/d/1cuoy-s5VerJdtNj6G7zSnoQ1IUao88Oj/view" target="_blank" rel="noreferrer">Resume</a>
+    </nav>
   </header>
   <main class="container section-block vault-section">
-    <div class="section-heading"><div><p class="eyebrow">RESTRICTED ACCESS</p><h1 class="section-heading h2">The <em>Vault.</em></h1><p class="section-intro">Twelve doors. One signal. Five secrets scattered through the site.</p></div><span class="section-index">03 / 05</span></div>
-    <div class="door-grid" id="doorGrid"></div><p class="vault-message" id="vaultMessage">Choose a door. Curiosity is the only key.</p>
+    <p class="eyebrow">SIGNAL ARCHIVE</p>
+    <h1>The Vault<span>_</span></h1>
+    <p>One door hides a signal. Four more are scattered across the site.</p>
+    <p class="vault-message" id="vaultMessage" role="status">Pick a door to tune in.</p>
+    <div class="door-grid" id="doorGrid"></div>
+    <section class="signals">
+      <h2>Signals <output id="foundCount">0 / 5</output></h2>
+      <ol id="clues">
+        <li>Try the first door after six.</li>
+        <li>Print the homepage command in the <a href="playground.html#toys">Micro Terminal</a>.</li>
+        <li>Say yes to a <a href="playground.html#toys">surprise</a>.</li>
+        <li>Buy your first upgrade in the <a href="playground.html#toys">Clicker</a>.</li>
+        <li>Knock five times on the <a href="../index.html#logoSecret">system log</a>.</li>
+      </ol>
+      <p id="reward" hidden>All five signals received. <a href="../index.html">Go home to see the aurora ↗</a></p>
+    </section>
   </main>
-  <footer class="site-footer container"><small>© 2026 JONATHAN DAWSON / Built with curiosity</small><a class="studio-credit" href="https://organization-j-website.vercel.app/">Made by Organization J <span aria-hidden="true">↗</span></a></footer>
+  <footer class="site-footer container"><small>© 2026 JONATHAN DAWSON / Built with curiosity</small><a class="studio-credit" target="_blank" rel="noopener noreferrer" href="https://organization-j-website.vercel.app/">I lead Organization J <span aria-hidden="true">↗</span></a></footer>
   <div class="toast" id="toast" role="status"></div><script src="../js/script.js"></script>
 </body>
 </html>
