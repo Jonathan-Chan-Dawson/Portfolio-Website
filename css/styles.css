@@ -34,3 +34,25 @@
   .vault-section .section-heading { flex-wrap: wrap; gap: 10px; }
   .vault-section .door-number { left: 8px; }
 }
+
+.site-footer .studio-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+  color: inherit;
+  font: 700 12px/1.4 system-ui, sans-serif;
+  letter-spacing: .02em;
+  text-decoration: none;
+}
+.site-footer .studio-credit span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--ink);
+  background: var(--acid);
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+}
+.site-footer .studio-credit:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
